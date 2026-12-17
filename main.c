@@ -23,7 +23,6 @@ int main(void) {
         if (scanf("%d", &opcao) != 1) {
             printf("Entrada invalida.\n");
 
-            int c;
             while ((c = getchar()) != '\n' && c != EOF) {}
 
             continue;
