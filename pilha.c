@@ -2,13 +2,11 @@
 #include "pilha.h"
 #include <stdlib.h>
 
-// Estrutura interna de cada nó
 struct No {
     int valor;
     struct No *seguinte;
 };
 
-// a) Inicializar
 void pilha_inicializar(Pilha *p) {
     if (p == NULL) return;
 
@@ -16,7 +14,6 @@ void pilha_inicializar(Pilha *p) {
     p->tamanho = 0;
 }
 
-// b) Push
 bool pilha_push(Pilha *p, int valor) {
     if (p == NULL) return false;
 
@@ -33,7 +30,6 @@ bool pilha_push(Pilha *p, int valor) {
     return true;
 }
 
-// c) Pop
 bool pilha_pop(Pilha *p, int *valor) {
     if (p == NULL || p->topo == NULL)
         return false;
@@ -51,7 +47,6 @@ bool pilha_pop(Pilha *p, int *valor) {
     return true;
 }
 
-// d) Pop(n)
 size_t pilha_pop_n(Pilha *p, size_t n) {
     if (p == NULL) return 0;
 
@@ -65,7 +60,6 @@ size_t pilha_pop_n(Pilha *p, size_t n) {
     return removidos;
 }
 
-// e) Impressão sem destruir
 void pilha_imprimir(const Pilha *p) {
     if (p == NULL) return;
 
@@ -86,8 +80,6 @@ void pilha_imprimir(const Pilha *p) {
     printf("NULL\n");
 }
 
-// f) Substituir elemento
-// A posição 1 corresponde ao topo.
 bool pilha_substituir(Pilha *p, size_t posicao,
                       int novo_valor) {
     if (p == NULL || posicao == 0 ||
@@ -105,7 +97,6 @@ bool pilha_substituir(Pilha *p, size_t posicao,
     return true;
 }
 
-// g) Destruir
 void pilha_destruir(Pilha *p) {
     if (p == NULL) return;
 
